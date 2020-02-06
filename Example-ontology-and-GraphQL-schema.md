@@ -279,3 +279,29 @@ input Person_INPUT {
     }
 }
 ```
+
+## Data examples
+
+```
+{
+  "_id": "bb",
+  "_type": "Organization",
+  "name": "Blues Brothers",
+  "employee": ["jake", "elwood"],
+  "revenue": 34.5
+},
+{
+  "_id": "jake",
+  "_type": "Person",
+  "name": "Jake Blues",
+  "isMarried": true,
+  "age": 28
+},
+{
+  "_id": "elwood",
+  "_type": "Person",
+  "name": "Elwood Blues",
+  "isMarried": false,
+  "age": 32
+}
+```
