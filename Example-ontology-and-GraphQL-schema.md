@@ -179,3 +179,35 @@ type Query {
   ): [Person]
 }
 ```
+
+## JSON-LD context
+```json
+{
+    "_type": "@type",
+    "_id": "@id",
+    "@base": "http://default_namespace/",
+    "Agent": "http://schema.org/Agent",
+    "Organization": "http://schema.org/Organization",
+    "Person": "http://schema.org/Person",
+    "name": {
+        "@id": "http://schema.org/name",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+    },
+    "age": {
+        "@id": "http://schema.org/age",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+    },
+    "revenue": {
+        "@id": "http://schema.org/revenue",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+    },
+    "isMarried": {
+        "@id": "http://schema.org/isMarried",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+    },
+    "employee": {
+        "@id": "http://schema.org/employee",
+        "@type": "@id"
+    }
+}
+```
