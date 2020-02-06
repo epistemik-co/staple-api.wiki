@@ -1,6 +1,6 @@
 ## Ontology:
 
-```
+```turtle
 @prefix schema: <http://schema.org/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -48,7 +48,7 @@ schema:employee a rdf:Property ;
 
 
 ## GraphQL schema
-```
+```gql
 """An agent"""
 type Agent {
   """Name of the agent"""
