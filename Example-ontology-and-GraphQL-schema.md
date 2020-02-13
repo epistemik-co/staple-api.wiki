@@ -200,6 +200,12 @@ input Person_FILTER {
 
 """CRUD operations over objects of specific types"""
 type Mutation {
+   
+   """Delete an object"""
+   DELETE(
+   """An id of the object to be deleted"""
+   _id: ID
+   ): Boolean
 
     """Perform mutation over an object of type: Agent"""
    Agent(
@@ -207,7 +213,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Agent_INPUT!
-   ): Boolean
+   ): Agent
 
     """Perform mutation over an object of type: Organization"""
    Organization(
@@ -215,7 +221,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Organization_INPUT!
-   ): Boolean
+   ): Organization
 
    """Perform mutation over an object of type: Person"""
    Person(
@@ -223,7 +229,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Person_INPUT!
-   ): Boolean
+   ): Person
 
 }
 
