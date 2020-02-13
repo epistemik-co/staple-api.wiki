@@ -120,17 +120,28 @@ type Person {
 The mapping from types and properties of the GraphQL schema to the corresponding URIs of the structured data schema.
 """
 type _CONTEXT {
-    _id: String
-    _type: String
-    Agent: String
-    Organization: String
-    Person: String
-    name: String
-    age: String
-    revenue: String
-    isMarried: String
-    employee: String
-    customerOf: String
+  """@id"""
+  _id: String
+  """@type"""
+  _type: String
+  """http://example.com/Agent"""
+  Agent: String
+  """http://example.com/Organization"""
+  Organization: String
+  """http://example.com/Person"""
+  Person: String
+  """http://example.com/name"""
+  name: String
+  """http://example.com/age"""
+  age: String
+  """http://example.com/revenue"""
+  revenue: String
+  """http://example.com/isMarried"""
+  isMarried: String
+  """http://example.com/employee"""
+  employee: String
+  """http://example.com/customerOf"""
+  customerOf: String
 }
 
 """Get objects of specific types"""
@@ -178,7 +189,7 @@ type Query {
 
 """Filter on type: Agent"""
 input Agent_FILTER {
-  """Possible values on field: _id)"""
+  """Possible values on field: _id"""
   _id: [ID]
   """Possible values on field: name"""
   name: [String]
@@ -188,7 +199,7 @@ input Agent_FILTER {
 
 """Filter on type: Organization"""
 input Organization_FILTER {
-  """Possible values on field: _id)"""
+  """Possible values on field: _id"""
   _id: [ID]
   """Possible values on field: name"""
   name: [String]
@@ -202,7 +213,7 @@ input Organization_FILTER {
 
 """Filter on type: Person"""
 input Person_FILTER {
-  """Possible values on field: _id)"""
+  """Possible values on field: _id"""
   _id: [ID]
   """Possible values on field: name"""
   name: [String]
@@ -214,47 +225,37 @@ input Person_FILTER {
   customerOf: [ID]
 }
 
-
 """CRUD operations over objects of specific types"""
 type Mutation {
-   
-   """Delete an object"""
-   DELETE(
-   """An id of the object to be deleted"""
-   _id: ID
-   ): Boolean
+  """Delete an object"""
+  DELETE(
+  """An id of the object to be deleted"""
+  _id: ID
+  ): Boolean
 
-    """Perform mutation over an object of type: Agent"""
-   Agent(
-    """The type of the mutation to be applied"""
-    type: MutationType = PUT
-    """The input object of the mutation"""
-    input: Agent_INPUT!
-   ): Boolean
+  """Perform mutation over an object of type: Agent"""
+  Agent(
+  """The type of the mutation to be applied"""
+  type: MutationType = PUT
+  """The input object of the mutation"""
+  input: Agent_INPUT!
+  ): Boolean
 
-    """Perform mutation over an object of type: Organization"""
-   Organization(
-    """The type of the mutation to be applied"""
-    type: MutationType = PUT
-    """The input object of the mutation"""
-    input: Organization_INPUT!
-   ): Boolean
+  """Perform mutation over an object of type: Organization"""
+  Organization(
+  """The type of the mutation to be applied"""
+  type: MutationType = PUT
+  """The input object of the mutation"""
+  input: Organization_INPUT!
+  ): Boolean
 
-   """Perform mutation over an object of type: Person"""
-   Person(
-    """The type of the mutation to be applied"""
-    type: MutationType = PUT
-    """The input object of the mutation"""
-    input: Person_INPUT!
-   ): Boolean
-
-}
-
-enum MutationType {
-  """
-  Put the item into the database. If already exists - overwrite it. 
-  """
-  PUT
+  """Perform mutation over an object of type: Person"""
+  Person(
+  """The type of the mutation to be applied"""
+  type: MutationType = PUT
+  """The input object of the mutation"""
+  input: Person_INPUT!
+  ): Boolean
 }
 
 """Input object of type: Agent"""
@@ -293,6 +294,13 @@ input Person_INPUT {
   isMarried: Boolean
   """An organization this agent is a customer of"""
   customerOf: [ID]
+}
+
+enum MutationType {
+  """
+  Put the item into the database. If already exists - overwrite it. 
+  """
+  PUT
 }
 ```
 
