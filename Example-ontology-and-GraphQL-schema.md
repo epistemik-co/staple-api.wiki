@@ -278,28 +278,31 @@ input Person_INPUT {
 {
     "_type": "@type",
     "_id": "@id",
-    "@base": "http://default_namespace/",
-    "Agent": "http://schema.org/Agent",
-    "Organization": "http://schema.org/Organization",
-    "Person": "http://schema.org/Person",
+    "Agent": "http://example.com/Agent",
+    "Organization": "http://example.com/Organization",
+    "Person": "http://example.com/Person",
     "name": {
-        "@id": "http://schema.org/name",
+        "@id": "http://example.com/name",
         "@type": "http://www.w3.org/2001/XMLSchema#string"
     },
     "age": {
-        "@id": "http://schema.org/age",
+        "@id": "http://example.com/age",
         "@type": "http://www.w3.org/2001/XMLSchema#integer"
     },
     "revenue": {
-        "@id": "http://schema.org/revenue",
+        "@id": "http://example.com/revenue",
         "@type": "http://www.w3.org/2001/XMLSchema#decimal"
     },
     "isMarried": {
-        "@id": "http://schema.org/isMarried",
+        "@id": "http://example.com/isMarried",
         "@type": "http://www.w3.org/2001/XMLSchema#boolean"
     },
     "employee": {
-        "@id": "http://schema.org/employee",
+        "@id": "http://example.com/employee",
+        "@type": "@id"
+    },
+    "customerOf": {
+        "@id": "http://example.com/customerOf",
         "@type": "@id"
     }
 }
