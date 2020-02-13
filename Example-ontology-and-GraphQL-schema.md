@@ -138,7 +138,7 @@ type Query {
   """
   Get elements of the _CONTEXT object
   """
-  _context: _CONTEXT
+  _CONTEXT: _CONTEXT
  
   """Get objects of type: Agent"""
   Agent(
