@@ -6,44 +6,52 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix example: <http://example.com#> .
 
-# object types
+# classes (-> GraphQL types )
 
-schema:Agent a rdfs:Class ;
-    rdfs:comment "An agent" .
+example:Agent a rdfs:Class ;
+    rdfs:comment "An agent (individual or legal)" .
 
-schema:Organization a rdfs:Class ;
+example:Organization a rdfs:Class ;
     rdfs:comment "An organization such as a school, NGO, corporation, club, etc." ;
-    rdfs:subClassOf schema:Agent .
+    rdfs:subClassOf example:Agent .
 
-schema:Person a rdfs:Class ;
+example:Person a rdfs:Class ;
     rdfs:comment "A person" ;
-    rdfs:subClassOf schema:Agent .
+    rdfs:subClassOf example:Agent .
 
-schema:name a rdf:Property, owl:FunctionalProperty ;
+# properties ( -> GraphQL fields )
+
+example:name a rdf:Property, owl:FunctionalProperty ;
     rdfs:comment "Name of the agent" ;
-    schema:domainIncludes schema:Agent ;
-    schema:rangeIncludes xsd:string ;
+    schema:domainIncludes example:Agent ;
+    schema:rangeIncludes xsd:string .
 
-schema:age a rdf:Property, owl:FunctionalProperty ;
+example:age a rdf:Property, owl:FunctionalProperty ;
     rdfs:comment "Age of the person" ;
-    schema:domainIncludes schema:Person ;
-    schema:rangeIncludes xsd:integer ;
+    schema:domainIncludes example:Person ;
+    schema:rangeIncludes xsd:integer .
 
-schema:isMarried a rdf:Property, owl:FunctionalProperty ;
-    rdfs:comment "The person is married." ;
-    schema:domainIncludes schema:Person ;
-    schema:rangeIncludes xsd:boolean ;
+example:isMarried a rdf:Property, owl:FunctionalProperty ;
+    rdfs:comment "This person is married" ;
+    schema:domainIncludes example:Person ;
+    schema:rangeIncludes xsd:boolean .
 
-schema:revenue a rdf:Property, owl:FunctionalProperty ;
-    rdfs:comment "The annual revenue of the organization." ;
-    schema:domainIncludes schema:Organization ;
-    schema:rangeIncludes xsd:decimal ;
+example:revenue a rdf:Property, owl:FunctionalProperty ;
+    rdfs:comment "The annual revenue of the organization" ;
+    schema:domainIncludes example:Organization ;
+    schema:rangeIncludes xsd:decimal .
 
-schema:employee a rdf:Property ;
-    rdfs:comment "An employee of an organization." ;
-    schema:domainIncludes schema:Organization ;
-    schema:rangeIncludes schema:Person .
+example:employee a rdf:Property ;
+    rdfs:comment "An employee of an organization" ;
+    schema:domainIncludes example:Organization ;
+    schema:rangeIncludes example:Person .
+
+example:customerOf a rdf:Property ;
+    rdfs:comment "An organization this agent is a customer of" ;
+    schema:domainIncludes example:Agent ;
+    schema:rangeIncludes example:Organization .
 ```
 
 
@@ -53,11 +61,13 @@ schema:employee a rdf:Property ;
 type Agent {
   """Name of the agent"""
   name: String
-  """The unique identifier of the object."""
+  """An organization this agent is a customer of"""
+  customerOf: [Organization]
+  """The unique identifier of the object"""
   _id: ID!
   """Types of the object."""
   _type(
-    """Include inferred types for this object."""
+    """Include inferred types for this object"""
     inferred: Boolean = false
   ): [String]
 }
@@ -67,17 +77,19 @@ An organization such as a school, NGO, corporation, club, etc.
 Broader types: Agent
 """
 type Organization {
-"""Name of the agent."""
+"""Name of the agent"""
   name: String
-  """An employee of an organization."""
+  """An employee of an organization"""
   employee: [Person]
-  """The annual revenue of the organization."""
+  """The annual revenue of the organization"""
   revenue: Float
-  """The unique identifier of the object."""
+  """An organization this agent is a customer of"""
+  customerOf: [Organization]
+  """The unique identifier of the object"""
   _id: ID!
-  """Types of the object."""
+  """Types of the object"""
   _type(
-    """Include inferred types for this object."""
+    """Include inferred types for this object"""
     inferred: Boolean = false
   ): [String]
 }
@@ -87,126 +99,133 @@ A person
 Broader types: Agent
 """
 type Person {
-  """Name of the agent."""
+  """Name of the agent"""
   name: String
-  """Age of the person."""
+  """Age of the person"""
   age: Int
-  """The person is married."""
+  """The person is married"""
   isMarried: Boolean
-  """The unique identifier of the object."""
+  """An organization this agent is a customer of"""
+  customerOf: [Organization]
+  """The unique identifier of the object"""
   _id: ID!
-  """Types of the object."""
+  """Types of the object"""
   _type(
-    """Include inferred types for this object."""
+    """Include inferred types for this object"""
     inferred: Boolean = false
   ): [String]
 }
 
-"""Get objects of specific types."""
+"""Get objects of specific types"""
 type Query {
   """
   The mapping from types and properties of the GraphQL schema to the corresponding URIs of the structured data schema.
   """
   _context: String
  
-  """Get objects of type: Agent."""
+  """Get objects of type: Agent"""
   Agent(
     """
-    The number of the consecutive results page to be returned by the query.
+    The number of the consecutive results page to be returned by the query
     """
     page: Int = 1
     filter: Agent_FILTER
-    """Include inferred objects of this type."""
+    """Include inferred objects of this type"""
     inferred: Boolean = false
   ): [Agent]
 
 
-  """Get objects of type: Organization."""
+  """Get objects of type: Organization"""
   Organization(
     """
-    The number of the consecutive results page to be returned by the query.
+    The number of the consecutive results page to be returned by the query
     """
     page: Int = 1
     filter: Organization_FILTER
-    """Include inferred objects of this type."""
+    """Include inferred objects of this type"""
     inferred: Boolean = false
   ): [Organization]
 
 
-  """Get objects of type: Person."""
+  """Get objects of type: Person"""
   Person(
     """
-    The number of the consecutive results page to be returned by the query.
+    The number of the consecutive results page to be returned by the query
     """
     page: Int = 1
     filter: Person_FILTER
-    """Include inferred objects of this type."""
+    """Include inferred objects of this type"""
     inferred: Boolean = false
   ): [Person]
 }
 
-"""Filter on type Agent"""
+"""Filter on type: Agent"""
 input Agent_FILTER {
-  """Possible values on field: _id)."""
+  """Possible values on field: _id)"""
   _id: [ID]
   """Possible values on field: name"""
   name: [String]
+  """Possible values on field: customerOf"""
+  customerOf: [ID]
 }
 
-"""Filter on type Organization"""
+"""Filter on type: Organization"""
 input Organization_FILTER {
-  """Possible values on field: _id)."""
+  """Possible values on field: _id)"""
   _id: [ID]
-  """Possible values on field: name."""
+  """Possible values on field: name"""
   name: [String]
-  """Possible values on field: employee."""
+  """Possible values on field: employee"""
   employee: [ID]
-  """Possible values on field: revenue."""
+  """Possible values on field: revenue"""
   revenue: [Float]
+  """Possible values on field: customerOf"""
+  customerOf: [ID]
 }
 
-"""Filter on type Person"""
+"""Filter on type: Person"""
 input Person_FILTER {
-  """Possible values on field: _id)."""
+  """Possible values on field: _id)"""
   _id: [ID]
-  """Possible values on field: name."""
+  """Possible values on field: name"""
   name: [String]
-  """Possible values on field: age."""
+  """Possible values on field: age"""
   age: [Int]
-  """Possible values on field: isMarried."""
+  """Possible values on field: isMarried"""
   isMarried: [Boolean]
+  """Possible values on field: customerOf"""
+  customerOf: [ID]
 }
 
 
-"""CRUD operations over objects of specifc types."""
+"""CRUD operations over objects of specific types"""
 type Mutation {
 
-    """Perform mutation over an object of type: Agent."""
+    """Perform mutation over an object of type: Agent"""
    Agent(
-    """The type of the mutation to be applied."""
+    """The type of the mutation to be applied"""
     type: MutationType = PUT
-    """The input object of the mutation."""
+    """The input object of the mutation"""
     input: Agent_INPUT!
    ): Boolean
 
-    """Perform mutation over an object of type: Organization."""
+    """Perform mutation over an object of type: Organization"""
    Organization(
-    """The type of the mutation to be applied."""
+    """The type of the mutation to be applied"""
     type: MutationType = PUT
-    """The input object of the mutation."""
+    """The input object of the mutation"""
     input: Organization_INPUT!
    ): Boolean
 
-   """Perform mutation over an object of type: Person."""
+   """Perform mutation over an object of type: Person"""
    Person(
-    """The type of the mutation to be applied."""
+    """The type of the mutation to be applied"""
     type: MutationType = PUT
-    """The input object of the mutation."""
+    """The input object of the mutation"""
     input: Person_INPUT!
    ): Boolean
 
 }
-
 
 enum MutationType {
   """
@@ -215,36 +234,42 @@ enum MutationType {
   PUT
 }
 
-"""Input object of type Agent"""
+"""Input object of type: Agent"""
 input Agent_INPUT {
-  """The unique identifier of the object."""
+  """The unique identifier of the object"""
   _id: ID!
-  """Name of the agent."""
+  """Name of the agent"""
   name: String
+  """An organization this agent is a customer of"""
+  customerOf: [ID]
 }
 
-"""Input object of type Organization"""
+"""Input object of type: Organization"""
 input Organization_INPUT {
-  """The unique identifier of the object."""
+  """The unique identifier of the object"""
   _id: ID!
-  """Name of the agent."""
+  """Name of the agent"""
   name: String
-  """An employee of an organization."""
+  """An employee of an organization"""
   employee: [ID]
-  """The annual revenue of the organization."""
+  """The annual revenue of the organization"""
   revenue: Float
+  """An organization this agent is a customer of"""
+  customerOf: [ID]
 }
 
 """Input object of type Person"""
 input Person_INPUT {
-  """The unique identifier of the object."""
+  """The unique identifier of the object"""
   _id: ID!
-  """Name of the agent."""
+  """Name of the agent"""
   name: String
-  """Age of the person."""
+  """Age of the person"""
   age: Int
-  """The person is married."""
+  """This person is married"""
   isMarried: Boolean
+  """An organization this agent is a customer of"""
+  customerOf: [ID]
 }
 ```
 
