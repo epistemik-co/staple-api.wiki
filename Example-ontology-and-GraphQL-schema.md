@@ -230,7 +230,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Agent_INPUT!
-   ): Agent
+   ): Boolean
 
     """Perform mutation over an object of type: Organization"""
    Organization(
@@ -238,7 +238,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Organization_INPUT!
-   ): Organization
+   ): Boolean
 
    """Perform mutation over an object of type: Person"""
    Person(
@@ -246,7 +246,7 @@ type Mutation {
     type: MutationType = PUT
     """The input object of the mutation"""
     input: Person_INPUT!
-   ): Person
+   ): Boolean
 
 }
 
